@@ -19,6 +19,7 @@
 - Служба `pmaster-lead` (127.0.0.1:8098), настройки и токены `/etc/pmaster/lead.env` (не в git), журнал заявок `/var/lib/pmaster/leads.jsonl`.
 - Конфиг nginx `panorama-master` + `/etc/nginx/snippets/pmaster-common.conf`.
 - Обновить сайт после push в main: на сервере `curl -fsSL https://raw.githubusercontent.com/kostichev/panorama-master/main/deploy/install.sh | bash`.
+- Боевой домен: **panorama-master.ru** (Reg.ru, A @ и www → 201.51.1.60), подключение: `bash /var/www/pmaster/deploy/enable-domain.sh panorama-master.ru`.
 - Репозиторий **публичный** — никаких токенов и паролей в git.
 
 ---
