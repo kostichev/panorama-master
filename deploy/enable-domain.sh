@@ -8,7 +8,7 @@ D="${1:?Укажите домен, например: bash enable-domain.sh panor
 D="$(python3 -c 'import sys;print(sys.argv[1].strip().lower().encode("idna").decode())' "$D")"   # кириллица → punycode
 IP=201.51.1.60
 for h in "$D" "www.$D"; do
-  got="$(dig +short "$h" @1.1.1.1 | tail -1)"
+  if command -v dig >/dev/null; then got="$(dig +short "$h" @1.1.1.1 | tail -1)"; else got="$(getent ahostsv4 "$h" | awk '{print $1; exit}')"; fi
   [ "$got" = "$IP" ] || { echo "СТОП: $h указывает на «${got:-ничего}», а нужно $IP. Поменяйте A-запись и подождите 15–30 минут."; exit 1; }
 done
 CONF=/etc/nginx/sites-available/panorama-master
